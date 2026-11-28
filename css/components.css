@@ -3077,10 +3077,12 @@ body.lone { display: grid; place-items: center; min-height: 100vh; margin: 0; pa
 .error-note > strong { color: var(--bad); font-weight: 600; }
 .error-note > :not(.icon, strong) { grid-column: 2; margin: 0; }
 
-/* Text that becomes a field when chosen, such as an issue's summary */
-.editable { border-radius: var(--radius-sm); cursor: text; }
-.editable:hover { background: var(--sunken); }
-.editable:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Text that becomes a field when chosen, such as an issue's summary. A component changed where it's
+   seen (.gantt.editable, .load-grid.editable) keeps its own look: its cells say what takes typing or a
+   drop, so the whole of it isn't --sunken under the pointer, nor a text cursor. */
+.editable:not(.gantt, .load-grid) { border-radius: var(--radius-sm); cursor: text; }
+.editable:not(.gantt, .load-grid):hover { background: var(--sunken); }
+.editable:not(.gantt, .load-grid):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* The editor (a4a, D39): Markdown written as it reads, over the Markdown kept. The toolbar sits on the
    field's top edge, in --sunken; a tool that's on where the caret is, is pressed (--accent-soft and
