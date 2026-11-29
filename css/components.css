@@ -227,9 +227,10 @@ input, select, textarea {  /* their edge is --line-control, 3 to 1, so a person 
 }
 
 textarea { resize: vertical; }
-/* A select narrower than its longest option keeps that option's words inside its box: WebKit otherwise counts them in
-   the page's width, so a phone's page scrolls sideways as far as they reach, where Chromium and Firefox clip them */
-select { overflow: clip; }
+/* A select may be narrower than its longest option. Chromium and Firefox let a select whose width is a percentage shrink
+   to nothing when they size a grid's or a flex row's tracks; WebKit holds it to its longest option, so a field's
+   column grew past its box and a phone's page scrolled sideways as far as that option reached */
+select { min-width: 0; }
 label { color: var(--muted); font-size: 0.9rem; }
 .hidden { position: absolute; left: -10000px; }
 
@@ -3065,7 +3066,7 @@ body.lone { display: grid; place-items: center; min-height: 100vh; margin: 0; pa
 
 /* A form of labelled fields: each label's words above its field */
 .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; }
-.form-field { display: grid; gap: var(--space-1); min-width: 0; }
+.form-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-width: 0; }  /* its one column never wider than the field */
 .form-field > :is(input, select, textarea) { width: 100%; }
 .form-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-3); }
 .form-field.inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }  /* the label beside its field, as a filter or a picker above what it chooses */
