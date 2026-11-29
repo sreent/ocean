@@ -227,10 +227,10 @@ input, select, textarea {  /* their edge is --line-control, 3 to 1, so a person 
 }
 
 textarea { resize: vertical; }
-/* A select may be narrower than its longest option. Chromium and Firefox let a select whose width is a percentage shrink
-   to nothing when they size a grid's or a flex row's tracks; WebKit holds it to its longest option, so a field's
-   column grew past its box and a phone's page scrolled sideways as far as that option reached */
-select { min-width: 0; }
+/* A select may be narrower than its longest option, and keeps that option's words inside its box. WebKit draws a
+   select's words past its box and counts them in the page's width (it takes no overflow on a select), so a phone's
+   page scrolled sideways as far as the longest option reached: paint containment holds them in, in every engine */
+select { min-width: 0; contain: paint; }
 label { color: var(--muted); font-size: 0.9rem; }
 .hidden { position: absolute; left: -10000px; }
 
