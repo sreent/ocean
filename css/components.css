@@ -227,6 +227,9 @@ input, select, textarea {  /* their edge is --line-control, 3 to 1, so a person 
 }
 
 textarea { resize: vertical; }
+/* A select narrower than its longest option keeps that option's words inside its box: WebKit otherwise counts them in
+   the page's width, so a phone's page scrolls sideways as far as they reach, where Chromium and Firefox clip them */
+select { overflow: clip; }
 label { color: var(--muted); font-size: 0.9rem; }
 .hidden { position: absolute; left: -10000px; }
 
