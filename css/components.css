@@ -2077,6 +2077,14 @@ table.data-grid { table-layout: fixed; width: 0; border-collapse: separate; bord
 .dg-note { position: absolute; font-family: var(--font-sans); inset-block-start: calc(100% + 2px); inset-inline-start: 0; z-index: 1; width: max-content; max-width: min(22rem, 80vw);
            padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-inline-start: 3px solid var(--bad); border-radius: var(--radius-sm);
            background: var(--surface); box-shadow: var(--shadow-raised); font-size: var(--text-sm); font-weight: 400; line-height: 1.4; white-space: normal; }
+/* Shown as a popover (a4a's table, `popover="manual"`): in the top layer, so the grid's frame never
+   clips it and the total never covers it, on the last rows too. Under the cell where there's room, over
+   it where there isn't; where a browser can't anchor, in the middle of the window, as the Columns
+   panel is. */
+.dg-note[popover] { position: fixed; inset: 0; margin: auto; height: fit-content; z-index: auto; overflow: visible; }
+@supports (position-area: block-end) {
+  .dg-note[popover] { inset: auto; margin: 2px 0; position-anchor: --gantt-cell; position-area: block-end span-inline-end; position-try-fallbacks: flip-block; }
+}
 .data-grid .saving { color: var(--muted); text-decoration: underline dashed var(--line-control); text-underline-offset: 4px; }
 /* A group's head, with its roll-ups in the columns they roll up, and the total at the foot */
 .data-grid tr.dg-group > * { height: 2.5rem; border-top: 1px solid var(--line); font-weight: 600; }
