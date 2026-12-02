@@ -227,6 +227,10 @@ input, select, textarea {  /* their edge is --line-control, 3 to 1, so a person 
 }
 
 textarea { resize: vertical; }
+/* A select may be narrower than its longest option, and keeps that option's words inside its box. WebKit draws a
+   select's words past its box and counts them in the page's width (it takes no overflow on a select), so a phone's
+   page scrolled sideways as far as the longest option reached: paint containment holds them in, in every engine */
+select { min-width: 0; contain: paint; }
 label { color: var(--muted); font-size: 0.9rem; }
 .hidden { position: absolute; left: -10000px; }
 
@@ -2076,7 +2080,21 @@ table.data-grid { table-layout: fixed; width: 0; border-collapse: separate; bord
 .data-grid .editing > [aria-invalid="true"] { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
 .dg-note { position: absolute; font-family: var(--font-sans); inset-block-start: calc(100% + 2px); inset-inline-start: 0; z-index: 1; width: max-content; max-width: min(22rem, 80vw);
            padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-inline-start: 3px solid var(--bad); border-radius: var(--radius-sm);
-           background: var(--surface); box-shadow: var(--shadow-raised); font-size: var(--text-sm); font-weight: 400; line-height: 1.4; white-space: normal; }
+           background: var(--surface); box-shadow: var(--shadow-raised); font-size: var(--text-sm); font-weight: 400; line-height: 1.4; white-space: normal;
+           text-align: start; font-variant-numeric: normal; }  /* its own words, not its number cell's alignment and figures */
+/* Shown as a popover (a4a's table, `popover="manual"`): in the top layer, so the grid's frame never
+   clips it and the total never covers it, on the last rows too. Under the cell where there's room, over
+   it where there isn't; where a browser can't anchor, in the middle of the window, as the Columns
+   panel is. */
+.dg-note[popover] { position: fixed; inset: 0; margin: auto; height: fit-content; z-index: auto; overflow: visible; }
+/* Where it can't start at its cell and fit, under or over it, it takes the window's width under or over
+   the cell, kept clear of the window's edges: so the rightmost columns' last rows, and a phone's. */
+@position-try --dg-note-under-wide { position-area: block-end span-all; margin: 2px var(--space-2); }
+@position-try --dg-note-over-wide { position-area: block-start span-all; margin: 2px var(--space-2); }
+@supports (position-area: block-end) {
+  .dg-note[popover] { inset: auto; margin: 2px 0; position-anchor: --gantt-cell; position-area: block-end span-inline-end;
+                      position-try-fallbacks: flip-block, --dg-note-under-wide, --dg-note-over-wide; }
+}
 .data-grid .saving { color: var(--muted); text-decoration: underline dashed var(--line-control); text-underline-offset: 4px; }
 /* A group's head, with its roll-ups in the columns they roll up, and the total at the foot */
 .data-grid tr.dg-group > * { height: 2.5rem; border-top: 1px solid var(--line); font-weight: 600; }
@@ -3048,7 +3066,7 @@ body.lone { display: grid; place-items: center; min-height: 100vh; margin: 0; pa
 
 /* A form of labelled fields: each label's words above its field */
 .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; }
-.form-field { display: grid; gap: var(--space-1); min-width: 0; }
+.form-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-width: 0; }  /* its one column never wider than the field */
 .form-field > :is(input, select, textarea) { width: 100%; }
 .form-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-3); }
 .form-field.inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }  /* the label beside its field, as a filter or a picker above what it chooses */
