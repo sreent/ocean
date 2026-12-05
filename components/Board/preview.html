@@ -1,4 +1,4 @@
-<!-- @dsCard group="Issues" height=867 width=1100 subtitle="A sprint by epic: columns with their limits, one over it, a card on its way" -->
+<!-- @dsCard group="Issues" height=1189 width=1100 subtitle="A sprint by epic: columns with their limits, one over it, a card on its way; a board of more columns than fit, some with no card" -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,6 +10,8 @@
 </head>
 <body>
 <div id="root">
+<div class="ds-stack">
+<div class="ds-group"><p class="label">A sprint by epic, a card on its way</p>
 <section class="board" aria-labelledby="sprint">
 <div class="sprint">
 <div class="sprint-title"><h2 id="sprint">Sprint 14</h2><span class="sprint-dates">9 to 20 Nov</span><span class="chip">5 working days left</span></div>
@@ -66,7 +68,36 @@
 </section>
 </div>
 </div>
-</section>
+</section></div>
+<div class="ds-group"><p class="label">A board with more columns than fit, those with no card in them narrowed to strips, and the frame's edge faded where there's more</p>
+<section class="board" aria-labelledby="web-board">
+<h2 id="web-board" class="hidden">Web, its board</h2>
+<div class="board-scroll" tabindex="0" role="group" aria-label="Web's columns">
+<div class="board-grid">
+<div class="board-cols">
+<div class="board-col-head"><h3>Open</h3><span class="board-count">2</span></div>
+<div class="board-col-head"><h3>In Progress</h3><span class="board-count">1</span></div>
+<div class="board-col-head empty"><h3>To be discussed</h3><span class="board-count">0</span></div>
+<div class="board-col-head"><h3>In Review</h3><span class="board-count">1</span></div>
+<div class="board-col-head empty"><h3>Blocked</h3><span class="board-count">0</span></div>
+<div class="board-col-head"><h3>Fixed</h3><span class="board-count">2</span></div>
+<div class="board-col-head"><h3>Verified</h3><span class="board-count">1</span></div>
+<div class="board-col-head"><h3>Won’t fix</h3><span class="board-count">1</span></div>
+</div>
+<div class="board-cells">
+<ol class="board-cell" aria-label="Open"><li class="board-card"><span class="board-card-head"><button type="button" class="issue-id" aria-label="Move WEB-21 with a command">WEB-21</button><span class="avatar small" aria-hidden="true">KM</span></span><a class="board-card-summary" href="#">Show the sprint’s goal on the board</a></li><li class="board-card"><span class="board-card-head"><button type="button" class="issue-id" aria-label="Move WEB-24 with a command">WEB-24</button><span class="avatar small" aria-hidden="true">PN</span></span><a class="board-card-summary" href="#">Keep a board’s filter in its address</a></li></ol>
+<ol class="board-cell" aria-label="In Progress"><li class="board-card"><span class="board-card-head"><button type="button" class="issue-id" aria-label="Move WEB-18 with a command">WEB-18</button><span class="avatar small" aria-hidden="true">AS</span></span><a class="board-card-summary" href="#">Drag cards between lanes on a phone</a></li></ol>
+<ol class="board-cell empty" aria-label="To be discussed"></ol>
+<ol class="board-cell" aria-label="In Review"><li class="board-card"><span class="board-card-head"><button type="button" class="issue-id" aria-label="Move WEB-15 with a command">WEB-15</button><span class="avatar small" aria-hidden="true">BO</span></span><a class="board-card-summary" href="#">Say a column’s limit in words</a></li></ol>
+<ol class="board-cell empty" aria-label="Blocked"></ol>
+<ol class="board-cell" aria-label="Fixed"><li class="board-card resolved"><span class="board-card-head"><button type="button" class="issue-id" aria-label="Move WEB-11 with a command">WEB-11</button><span class="avatar small" aria-hidden="true">LF</span></span><a class="board-card-summary" href="#">Count story points per column</a></li><li class="board-card resolved"><span class="board-card-head"><button type="button" class="issue-id" aria-label="Move WEB-12 with a command">WEB-12</button><span class="avatar small" aria-hidden="true">AS</span></span><a class="board-card-summary" href="#">Fold a lane under its header</a></li></ol>
+<ol class="board-cell" aria-label="Verified"><li class="board-card resolved"><span class="board-card-head"><button type="button" class="issue-id" aria-label="Move WEB-9 with a command">WEB-9</button><span class="avatar small" aria-hidden="true">KM</span></span><a class="board-card-summary" href="#">A board’s columns from its project’s states</a></li></ol>
+<ol class="board-cell" aria-label="Won’t fix"><li class="board-card resolved"><span class="board-card-head"><button type="button" class="issue-id" aria-label="Move WEB-7 with a command">WEB-7</button><span class="avatar small" aria-hidden="true">PN</span></span><a class="board-card-summary" href="#">Colour cards by their assignee</a></li></ol>
+</div>
+</div>
+</div>
+</section></div>
+</div>
 </div>
 </body>
 </html>

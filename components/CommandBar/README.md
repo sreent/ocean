@@ -8,6 +8,7 @@ A command, applied to the issues someone chose, in the browser's own dialog: the
 - The one primary button says what happens, and to how many: "Apply to 3 issues". While a problem stands it waits, and says why beside it: "It applies once the problem is fixed."
 - Nothing changes until the person applies it, whether they typed the command or asked in words. Each issue's history says who applied it, "via the assistant" when an agent read it from their words.
 - It's the browser's own `<dialog>`, opened with `showModal()`: it keeps the focus in it, closes with Escape, and needs no style of its own, which the pages' policy wouldn't allow.
+- It hangs from near the window's top (12vh), as the palette does, so the command stays where it is while what it changes grows or shrinks beneath it as it's typed; taller than the window, it scrolls. A dialog that asks someone to confirm (Confirm) stays in the window's middle.
 
 **Takes:** `issues`, `command`, `problems`, `words`, `read`, `preview` (each issue's `id`, `summary` and `changes`, each `{ field, from, to }`, `{ field, added }` or `{ field, value, same: true }`), `comment`, `onApply`, `onCancel`.
 
@@ -34,4 +35,4 @@ A command, applied to the issues someone chose, in the browser's own dialog: the
 </dialog>
 ```
 
-**In a4a:** wherever issues can be chosen: the Issues page, a board, an issue's own page. The preview is a static rendition, both dialogs drawn in place.
+**In a4a:** wherever issues can be chosen: the Issues page, a board, an issue's own page. The preview is a static rendition, both dialogs drawn in place, and a third opened as a page opens it.

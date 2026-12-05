@@ -7,7 +7,7 @@ What reached someone, and why: issues assigned to them, mentions, a new help des
 - **Changes close together are one.** Several events on one issue within a few minutes read as one notification: its words count them, and its changes are each field from what it was first to what it became last.
 - **Unread** has a dot before its words, in `--accent`, and its words at 650; a screen reader hears "Unread:" first. Read, the words are at 400. The dot's colour is never the only sign: the weight is a second.
 - **Mark read** marks what was shown and no more: a change that arrived after the page was drawn stays unread. Opening an issue from here marks its group read. "Mark all read" sits in the page's head. A choice of Unread or All sits over the list, as a choice of modes.
-- **The count** beside the sidebar's link (`.nav-count`) is what's unread: `--accent-text` on `--accent`, at the line's end; on a phone, where the sidebar shows only icons, on the corner of the bell. Over 99 it reads 99+. With nothing unread there's no count at all. A screen reader hears it as part of the link: "Inbox 3 unread".
+- **The count** beside the sidebar's link (`.nav-count`) is what's unread: `--accent-text` on `--accent`, at the line's end; on a phone, where the sidebar shows only icons, on the corner of the bell. Over 99 it reads 99+. With nothing unread there's no count at all. A screen reader hears it as part of the link: "Inbox 3 unread". Its number may be a span of its own beside the words for screen readers, hidden from them, as a4a's is, and it shows all the same, on a phone's corner of the bell and on a phone's bar of pages (Shell).
 - **Live.** The count and the list change as notifications come, without a reload.
 
 **Takes:** `issues`, each with `id`, `summary`, `href` (none once it's deleted), `state` and its notifications (`who`, `what`, `at`, `unread`, `changes`, `said`); and the count for the sidebar.
@@ -17,6 +17,9 @@ What reached someone, and why: issues assigned to them, mentions, a new help des
 ```html
 <a href="/inbox" aria-current="page"><svg class="icon" aria-hidden="true"><!-- bell --></svg><span>Inbox</span>
   <span class="nav-count">3<span class="hidden"> unread</span></span></a>
+<!-- or, its number a span of its own -->
+<a href="/inbox"><svg class="icon" aria-hidden="true"><!-- bell --></svg><span>Inbox</span>
+  <span class="nav-count"><span aria-hidden="true">12</span><span class="hidden">12 unread</span></span></a>
 
 <ol class="inbox" aria-label="Unread, by issue">
   <li class="inbox-group">

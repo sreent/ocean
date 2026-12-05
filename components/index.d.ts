@@ -14,7 +14,7 @@ export type Kind = "person" | "agent" | "service";
 export type IconName = "chat" | "tasks" | "book" | "studio" | "decide" | "grade" | "settings" | "audit" | "admin"
   | "officer" | "agent" | "tool" | "clock" | "message" | "bell" | "report" | "shield" | "back" | "check" | "run"
   | "people" | "trace" | "cross" | "pause" | "camera" | "photos" | "attach" | "send"
-  | "webhook" | "plug" | "sync" | "wait" | "model" | "code" | "list" | "home" | "map" | "plus" | "spend" | "find" | "lock";
+  | "webhook" | "plug" | "sync" | "wait" | "model" | "code" | "list" | "home" | "map" | "plus" | "spend" | "find" | "lock" | "more";
 
 export interface IconProps { name: IconName; className?: string }
 /** An icon in `currentColor`. */
@@ -331,7 +331,11 @@ export interface ShellProps {
   /** The pages this person may use, under Work, Build, Decide and Oversee. */
   pages: { group: "Work" | "Build" | "Decide" | "Oversee"; name: string; href: string; icon: IconName; current?: boolean;
     /** Proposed, for a4a's inbox: a count beside the link (`.nav-count`), such as what's unread; none when it's 0. */
-    count?: number }[];
+    count?: number;
+    /** Proposed, for a4a: on a phone, in the bar of pages at the screen's foot (`nav.tab-bar`), four or five at most; the rest are under More. */
+    bar?: boolean }[];
+  /** Proposed: the page's work is wide, a board, a timeline or a table, and takes the window's whole width (`main.wide`). */
+  wide?: boolean;
   /** Who's signed in. */
   you?: string;
   children: React.ReactNode;

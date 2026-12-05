@@ -51,4 +51,4 @@ Issues on the days they take: a month, or a week, of seven columns, and beside i
 
 A chip done has a tick before its id, `<svg class="icon">` with the check's path; a locked one, the lock's. Where a dragged chip would land is a copy, `<a class="cal-chip col-3 span-1 lane-3 ghost" tabindex="-1" aria-hidden="true">…</a>`; where it was, `.moving` on the chip itself, `tabindex="-1"` and `aria-hidden="true"` while it's on its way.
 
-**In a4a:** the calendar view of a search (`?view=calendar`), its issues on their planned days, the rest in the tray. The preview is a static rendition: a month, Monday first, of a data center's move, and a week, Sunday first.
+**In a4a:** the calendar view of a search (`?view=calendar`), its issues on their planned days, the rest in the tray, on a wide page (`main.wide`, see Layout). The preview is a static rendition: a month, Monday first, of a data center's move, and a week, Sunday first.

@@ -122,9 +122,9 @@ These meanings are the products' shared grammar, the same on every surface: badg
 ## Space and layout
 
 - Spacing steps by a quarter of a rem, from `--space-1` (0.25rem) to `--space-8` (2rem). Lay out groups with flex or grid and `gap`.
-- The frame: a 236px sidebar of the pages someone may use, under Work, Build, Decide and Oversee, beside the page. The page's header is `--surface` with a `--line` under it, and `main` is at most 76rem wide, padded 1.75rem 2rem 3rem.
+- The frame: a 236px sidebar of the pages someone may use, under Work, Build, Decide and Oversee, beside the page; the pages scroll between the product's name and who's signed in, which stay in sight. The page's header is `--surface` with a `--line` under it, and `main` is at most 76rem wide, padded 1.75rem 2rem 3rem. A page whose work is wide, a board, a timeline, a table, takes the window's whole width (`main.wide`).
 - Cards are padded 1.25rem 1.5rem and sit 1rem apart. Two side by side need 24rem each.
-- Under 760px the sidebar becomes a row of each page's icon, and screen readers still say each page's name.
+- Under 760px the sidebar becomes a row of each page's icon, and screen readers still say each page's name. A product with many pages may put the four or five used most in a bar at the screen's foot instead, each its icon over its name, with More for every page (`nav.tab-bar`, Shell).
 - Decisions are a phone's width at most (28rem): a column on a phone, side by side where there's room.
 - On a wide screen a conversation is 44rem wide at most, and what's said in it 34rem, so its lines stay short enough to read. The agent's cards are a phone's width at most.
 - The ladder and the path stack wherever they're narrow, by container query rather than by the window.

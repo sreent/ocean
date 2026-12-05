@@ -1,4 +1,4 @@
-<!-- @dsCard group="Frame" height=546 width=1100 subtitle="The sidebar, the current page, a page's head" -->
+<!-- @dsCard group="Frame" height=1198 width=1100 subtitle="The sidebar, the current page, a page's head; a phone's bar of pages, and the list More opens" -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,6 +10,7 @@
 </head>
 <body>
 <div id="root">
+<div class="ds-stack">
 <div class="ds-app">
 <aside class="sidebar">
 <a class="brand" href="#"><span class="mark">a5</span><span>a5s</span></a>
@@ -44,6 +45,52 @@
 <div class="badges"><span class="badge changes">2 change</span><span class="badge writes">1 write</span><span class="badge reads">3 read</span></div>
 </section>
 </main>
+</div>
+</div>
+<div class="ds-cols">
+<div class="ds-group"><p class="label">On a phone, a bar of pages at the foot, where a product opts in (nav.tab-bar, a4a's): the pages used most, each its icon over its name, the current one marked and a count on its icon, and More</p>
+<div class="ds-tab-phone">
+<nav class="tab-bar ds-in-place" aria-label="Pages used most">
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2H5z"/><path d="M10 20.5h4"/></svg><span>Inbox</span><span class="nav-count"><span aria-hidden="true">12</span><span class="hidden">12 unread</span></span></a>
+<a href="#" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M10 6.5h10"/><path d="M10 12h10"/><path d="M10 17.5h10"/><path d="M4 6.5l1.5 1.5 2.5-2.5"/><path d="M4 12l1.5 1.5 2.5-2.5"/><path d="M4 17.5l1.5 1.5 2.5-2.5"/></svg><span>Issues</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 4.5h4.5v15H4z"/><path d="M10.75 4.5h4.5v10h-4.5z"/><path d="M17.5 4.5H20v7h-2.5z"/></svg><span>Boards</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/></svg><span>Knowledge base</span></a>
+<button type="button" popovertarget="ds-pages"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5.5 12h.5"/><path d="M11.75 12h.5"/><path d="M18 12h.5"/></svg><span>More</span></button>
+</nav>
+</div></div>
+<div class="ds-group"><p class="label">More, open: every page, grouped and named as the sidebar lists them, scrolling on its own above the bar. Here the page is one under it (Plan), so More is marked, as it is whenever its list is open</p>
+<div class="ds-tab-phone more">
+<aside class="sidebar">
+<nav id="ds-pages" popover aria-label="a4a's pages">
+<div class="group">Work</div>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4.5 4.5h6.5v8H4.5z"/><path d="M13 4.5h6.5v4.5H13z"/><path d="M13 11.5h6.5v8H13z"/><path d="M4.5 15h6.5v4.5H4.5z"/></svg><span>Dashboard</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2H5z"/><path d="M10 20.5h4"/></svg><span>Inbox</span><span class="nav-count"><span aria-hidden="true">12</span><span class="hidden">12 unread</span></span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M10 6.5h10"/><path d="M10 12h10"/><path d="M10 17.5h10"/><path d="M4 6.5l1.5 1.5 2.5-2.5"/><path d="M4 12l1.5 1.5 2.5-2.5"/><path d="M4 17.5l1.5 1.5 2.5-2.5"/></svg><span>Issues</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 4.5h4.5v15H4z"/><path d="M10.75 4.5h4.5v10h-4.5z"/><path d="M17.5 4.5H20v7h-2.5z"/></svg><span>Boards</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3.5 4.5h17v12h-17z"/><path d="M9 20l3-3.5 3 3.5"/><path d="M6.5 7.5h4v4h-4z"/><path d="M12.5 10.5h5"/><path d="M15.5 8.5l2 2-2 2"/></svg><span>Whiteboards</span></a>
+<a href="#" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 4v16"/><path d="M7 7.5h7"/><path d="M10 12h9"/><path d="M8 16.5h6"/></svg><span>Plan</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z"/><path d="M12 7.5V12l3 2"/></svg><span>Timesheet</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/></svg><span>Knowledge base</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 3.5h9l3 3v14H6z"/><path d="M9 12.5h6"/><path d="M9 16h6"/><path d="M9 9h3"/></svg><span>Reports</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M7 8.5h10a2.5 2.5 0 0 1 2.5 2.5v6A2.5 2.5 0 0 1 17 19.5H7A2.5 2.5 0 0 1 4.5 17v-6A2.5 2.5 0 0 1 7 8.5z"/><path d="M12 4.5v4"/><path d="M9.5 13.5h.01"/><path d="M14.5 13.5h.01"/><path d="M9.5 16.5h5"/></svg><span>Assistant</span></a>
+<div class="group">Decide</div>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z"/><path d="M8 12.2l2.7 2.7L16.2 9.4"/></svg><span>Suggestions</span></a>
+<div class="group">Build</div>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9.5 6.5h10"/><path d="M9.5 12h10"/><path d="M9.5 17.5h10"/><path d="M4.5 6.5h.5"/><path d="M4.5 12h.5"/><path d="M4.5 17.5h.5"/></svg><span>Projects</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.5v3.3h-3.3"/><path d="M6.5 20.5v-3.3h3.3"/></svg><span>Rules</span></a>
+<div class="group">Oversee</div>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3l7.5 3v6c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><span>Activity</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M8.5 11.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M11.4 12.6L19 5"/><path d="M16 8l2 2"/><path d="M14 10l1.5 1.5"/></svg><span>Agents and tokens</span></a>
+</nav>
+</aside>
+<nav class="tab-bar ds-in-place" aria-label="Pages used most">
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2H5z"/><path d="M10 20.5h4"/></svg><span>Inbox</span><span class="nav-count"><span aria-hidden="true">12</span><span class="hidden">12 unread</span></span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M10 6.5h10"/><path d="M10 12h10"/><path d="M10 17.5h10"/><path d="M4 6.5l1.5 1.5 2.5-2.5"/><path d="M4 12l1.5 1.5 2.5-2.5"/><path d="M4 17.5l1.5 1.5 2.5-2.5"/></svg><span>Issues</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 4.5h4.5v15H4z"/><path d="M10.75 4.5h4.5v10h-4.5z"/><path d="M17.5 4.5H20v7h-2.5z"/></svg><span>Boards</span></a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/></svg><span>Knowledge base</span></a>
+<button type="button" popovertarget="ds-pages"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5.5 12h.5"/><path d="M11.75 12h.5"/><path d="M18 12h.5"/></svg><span>More</span></button>
+</nav>
+</div></div>
 </div>
 </div>
 </div>

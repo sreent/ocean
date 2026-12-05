@@ -46,6 +46,7 @@ body.app {
 
 .brand {
   display: flex;
+  flex: none;  /* its whole size, in the sidebar's column and in a phone's row alike */
   align-items: center;
   gap: 0.55rem;
   padding: 0.3rem 0.55rem 0.9rem;
@@ -58,6 +59,7 @@ body.app {
 
 .brand .mark {
   display: grid;
+  flex: none;
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
@@ -67,7 +69,14 @@ body.app {
   font-size: 0.8rem;
 }
 
-.sidebar nav { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; }
+/* The pages scroll in a column of their own, so the product's name stays at the top and who's signed in
+   at the foot, however many pages someone may use. Padding that a negative margin takes back keeps the
+   focus ring inside what scrolls, and nothing moves */
+.sidebar nav { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-height: 0; margin: -0.3rem; padding: 0.3rem;
+               overflow-y: auto; overscroll-behavior: contain; }
+/* With a phone's bar of pages (.tab-bar, below), the sidebar's list is a popover too, which More opens on a
+   phone; on a wider screen it's the sidebar's own list, as ever */
+.sidebar nav[popover] { position: static; inset: auto; width: auto; height: auto; border: 0; background: none; color: inherit; }
 .sidebar .group { margin: 0.85rem 0.6rem 0.3rem; color: var(--faint); font-size: 0.72rem;
                   font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
 
@@ -130,6 +139,7 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; position: sticky; 
 #who { color: var(--muted); margin-left: auto; }
 
 main { flex: 1; width: 100%; max-width: 76rem; margin: 0 auto; padding: 1.75rem 2rem 3rem; }
+main.wide { max-width: none; }  /* a page whose work is wide, such as a board, a timeline or a table: the window's whole width */
 
 @media (max-width: 760px) {
   body.app { display: flex; flex-direction: column; background: var(--page); }
@@ -137,13 +147,13 @@ main { flex: 1; width: 100%; max-width: 76rem; margin: 0 auto; padding: 1.75rem 
              padding: 0.4rem 0.6rem; background: var(--surface); border-bottom: 1px solid var(--line);
              overflow-x: auto; }
   .brand { padding: 0.2rem 0.4rem; }
-  .sidebar nav { flex-direction: row; gap: 0.15rem; }
+  .sidebar nav { flex-direction: row; gap: 0.15rem; margin: 0; padding: 0; overflow: visible; }  /* the row scrolls as one */
   .sidebar .group { display: none; }
-  .me { flex: none; padding: 0 0 0 0.4rem; border: 0; }  /* their initials alone, at the row's end, still the way to their own page */
+  .me { flex: none; margin-inline-start: auto; padding: 0 0 0 0.4rem; border: 0; }  /* their initials alone, at the row's end, still the way to their own page */
   .me > a { position: relative; justify-content: center; }  /* their initials, in the middle of what a finger taps */
   .me-who { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .sidebar nav a { position: relative; }  /* holds each name below, inside the bar's own scroll */
-  .sidebar nav a span {  /* a phone shows each page's icon, and screen readers still say its name */
+  .sidebar nav a span:not(.nav-count, .nav-count *) {  /* a phone shows each page's icon, and screen readers still say its name; a count stays in sight */
     position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%);
     white-space: nowrap; }
   .sidebar .palette-open { width: auto; padding: 0.45rem; }  /* the palette's button, its icon alone in the bar */
@@ -581,7 +591,7 @@ button.small, a.button.small { padding: 0.2rem 0.6rem; font-size: var(--text-sm)
 /* A page's heading: the way back, its title, and what it is */
 
 .page-head { margin-bottom: 1.25rem; }
-.crumbs { display: flex; flex-wrap: wrap; gap: 0.15rem; font-size: 0.85rem; margin-bottom: 0.35rem; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; font-size: 0.85rem; margin-bottom: 0.35rem; }  /* each separator level with the links, whatever their targets' height */
 .crumbs a { display: inline-flex; align-items: center; min-height: 1.5rem; color: var(--muted); text-decoration: none; }  /* a 24px target, as WCAG 2.5.8 asks, even wrapped on a phone */
 .crumbs a:hover { color: var(--accent); }
 .crumbs .sep { color: var(--faint); margin: 0 0.35rem; }
@@ -1388,6 +1398,14 @@ body.app:has(.env-band) .issues-group .issue { scroll-margin-top: 5rem; }
 button.fields-value, input.fields-value { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 2.05rem;
                                           padding: 0.2rem 0.5rem; border: 1px solid transparent; border-radius: var(--radius-sm);
                                           background: none; color: var(--text); font-size: var(--text-md); font-weight: 400; text-align: start; }
+/* A value someone may only read starts where a control's words do, so the list's values line up: a span
+   with the value's class, or the words of a row with no value of that class, such as a project's name
+   and key, on one line */
+:where(.fields-row > dd) > .fields-value:not(button, input) { display: flex; align-items: center; gap: var(--space-2); min-height: 2.05rem;
+                                                              padding: 0.2rem 0.5rem; border: 1px solid transparent; color: var(--text);
+                                                              font-size: var(--text-md); overflow-wrap: anywhere; }
+.fields-row > dd:not(:has(> .fields-value)) { display: block; align-content: center; min-height: 2.05rem; padding: 0.2rem calc(0.5rem + 1px);
+                                              color: var(--text); font-size: var(--text-md); overflow-wrap: anywhere; }
 button.fields-value:hover, input.fields-value:hover, .fields-value:focus-visible, .fields-value[aria-expanded="true"] {
   border-color: var(--line-control); background: var(--surface); }
 .fields-value.mono, input.fields-value.mono { font-family: var(--font-mono); font-size: var(--text-sm); }
@@ -1446,8 +1464,11 @@ button.fields-value:hover, input.fields-value:hover, .fields-value:focus-visible
 
 /* A command, applied to the issues someone chose, in the browser's own dialog: the command, its
    problems, what it changes on each issue in the grammar of a change, a comment if they want one, and
-   the one thing to do, worded for what happens */
+   the one thing to do, worded for what happens. It hangs from a fixed place near the window's top, as
+   the palette does, so the field being typed in stays put as what it changes grows beneath it; past
+   the window's foot, it scrolls */
 dialog.dialog.command { width: min(40rem, calc(100vw - 2rem)); }
+dialog.dialog.command:modal { max-height: calc(100% - 12vh - var(--space-4)); margin-block: 12vh auto; }
 dialog.dialog.command[open] { display: grid; gap: var(--space-3); }
 .command > *, .command p { margin: 0; }
 .command-to { color: var(--muted); font-size: var(--text-sm); }
@@ -1482,9 +1503,20 @@ dialog.dialog.command[open] { display: grid; gap: var(--space-3); }
 .sprint-goal strong { color: var(--text); font-weight: 600; }
 .board-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
 .board-grid { display: grid; gap: var(--space-3); min-width: min-content; }
-.board-cols, .board-cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: var(--space-3); }
+/* Each column as wide as the next, and 12rem at least: the heads' row and each lane's cells share their widths */
+.board-cols, .board-cells { display: flex; gap: var(--space-3); }
+.board-cols > *, .board-cells > * { flex: 1 1 0; min-width: 12rem; }
 .board-col-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); padding: 0 var(--space-1) var(--space-2);
                   border-bottom: 2px solid var(--line); }
+/* A column with no card in any lane (.empty, on its head and on each of its cells) narrows to a strip as
+   wide as a short name, so the columns with cards get the room: its name, in two lines where it needs
+   them, and its count after it. Its cells stay where a card can be dropped, and the column a card would
+   land in is a column again while it's on its way: the product takes .empty off it then */
+.board-cols > .empty, .board-cells > .empty { flex: none; width: 6.5rem; min-width: 0; }
+.board-cols:has(> .empty) { align-items: flex-end; }  /* the heads on one line at their foot, whichever takes two */
+.board-col-head.empty { display: block; hyphens: auto; overflow-wrap: break-word; }
+.board-col-head.empty h3 { display: inline; }
+.board-col-head.empty > :not(h3) { margin-inline-start: var(--space-2); white-space: nowrap; }
 .board-col-head h3 { margin: 0; color: var(--text); font-size: var(--text-md); }
 .board-count { color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .board-limit { margin-inline-start: auto; color: var(--muted); font-size: var(--text-sm); white-space: nowrap; }
@@ -1522,6 +1554,23 @@ a.board-card-summary:hover { text-decoration: underline; }  /* the copy where a 
 /* A board with lanes runs long: it scrolls in a frame of its own, at most the window's height, and its column heads stay in view (.held) */
 .board-scroll.held { max-height: calc(100dvh - var(--space-4)); overflow: auto; }
 .board-scroll.held .board-cols { position: sticky; top: 0; z-index: 2; padding-top: var(--space-1); background: var(--page); }
+/* Where the columns run past the frame's edge, that edge fades into the page, so it shows there's more
+   that way, on a touch screen too, where no scrollbar does; the fade goes as the last column comes into
+   view. Where the browser can't tie it to the scrolling, there's no fade, and the scrollbar says it */
+@supports (animation-timeline: scroll()) {
+  .board-scroll { display: flex; }
+  .board-scroll > .board-grid { flex: 1 0 0; align-self: flex-start; }
+  .board-scroll::before, .board-scroll::after { content: ""; position: sticky; inset-block-start: 0; z-index: 3; flex: none; width: var(--space-8); opacity: 0;
+                                                pointer-events: none; animation: linear both; animation-timeline: scroll(nearest inline); }
+  .board-scroll::before { inset-inline-start: 0; margin-inline-end: calc(-1 * var(--space-8)); background: linear-gradient(to right, var(--page), transparent);
+                          animation-name: edge-in; animation-range: 0 var(--space-8); }
+  .board-scroll::after { inset-inline-end: 0; margin-inline-start: calc(-1 * var(--space-8)); background: linear-gradient(to left, var(--page), transparent);
+                         animation-name: edge-out; animation-range: calc(100% - var(--space-8)) 100%; }
+  .board-scroll:dir(rtl)::before { background-image: linear-gradient(to left, var(--page), transparent); }
+  .board-scroll:dir(rtl)::after { background-image: linear-gradient(to right, var(--page), transparent); }
+}
+@keyframes edge-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes edge-out { from { opacity: 1; } to { opacity: 0; } }
 .board > .note { margin: 0; }  /* how a card moves: dragged, or by a command from its id */
 /* A card's id is its way to a command from the keyboard: it reads as the id until it's pointed at or
    has the focus, and then as what it is */
@@ -1615,27 +1664,36 @@ a.board-card-summary:hover { text-decoration: underline; }  /* the copy where a 
 .gantt-tools > .modes { margin: 0; }
 .gantt-tools > .note { margin: 0; }
 .gantt-tools > .grow { flex: 1; }
-.gantt-sheet { width: max-content; }
-.gantt-sheet :is(.gantt-side-head, .gantt-row) { display: flex; gap: 0; padding-inline: var(--space-1); }
+/* The sheet's columns fit what's in them, their heads' words too, between a least and a most width for
+   each kind, and the heads and every row share them (a grid, each row its subgrid; a narrow column at
+   either end stands for the rows' own padding). A head too long for its most takes two lines. A value
+   too long for it ends in an ellipsis, and its cell's title says it whole. What's being typed in, and
+   the new task's field, don't widen their columns */
+.gantt-sheet { display: grid; grid-template-columns: var(--space-1) repeat(12, auto) var(--space-1); width: max-content; }
+.gantt-sheet > *, .gantt-sheet .gantt-rows > .gantt-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0; padding-inline: 0; }
+.gantt-sheet :is(.gantt-side-head, .gantt-row) > :first-child { grid-column-start: 2; }
 .gantt-sheet .gantt-cell { flex: none; display: flex; align-items: center; gap: var(--space-1); min-width: 0; height: 100%;
                            padding-inline: var(--space-2); overflow: hidden; white-space: nowrap; }
-.gantt-sheet .gantt-cell.name { flex: 0 0 15rem; }
+.gantt-sheet .gantt-cell.name { width: 15rem; }
 .gantt-sheet .gantt-cell.name > :is(.gantt-label, a) { min-width: 0; overflow: hidden; color: inherit; text-decoration: none; text-overflow: ellipsis; }
 .gantt-sheet .gantt-cell.name > a:hover { text-decoration: underline; }
 .gantt-sheet .gantt-row[data-depth="1"] .gantt-cell.name { padding-inline-start: 1.5rem; }
 .gantt-sheet .gantt-row[data-depth="2"] .gantt-cell.name { padding-inline-start: 2.5rem; }
 .gantt-sheet .gantt-row.summary .gantt-cell.name { font-weight: 600; }
-.gantt-cell.date { flex-basis: 5.5rem; width: 5.5rem; }
-.gantt-cell.duration { flex-basis: 5.25rem; width: 5.25rem; justify-content: flex-end; }
-.gantt-cell.person { flex-basis: 8.5rem; width: 8.5rem; }
+.gantt-cell.date { min-width: 5.5rem; max-width: 8rem; }
+.gantt-cell.duration { min-width: 5.25rem; max-width: 8rem; justify-content: flex-end; }
+.gantt-cell.person { min-width: 8.5rem; max-width: 11rem; }
 .gantt-cell.person .who-name { overflow: hidden; font-weight: 400; text-overflow: ellipsis; }
-.gantt-cell.dates { flex-basis: 7rem; width: 7rem; }  /* a span: the planned start and finish */
-.gantt-cell.done { flex-basis: 3.25rem; width: 3.25rem; justify-content: flex-end; }
+.gantt-cell.dates { min-width: 7rem; max-width: 10rem; }  /* a span: the planned start and finish */
+.gantt-cell.done { min-width: 3.25rem; max-width: 5.5rem; justify-content: flex-end; }
 .gantt-row > :is(.gantt-cell.date, .gantt-cell.dates, .gantt-cell.duration, .gantt-cell.done) { font-family: var(--font-mono); font-size: var(--text-xs); }
+.gantt-sheet .gantt-row > :is(.date, .dates, .duration, .done) { display: block; align-content: center; text-overflow: ellipsis; }  /* the words in one line, an ellipsis where they stop */
+.gantt-sheet .gantt-row > :is(.duration, .done) { text-align: end; }
 .gantt-sheet .gantt-cell.name > .issue-id { flex: none; font-size: var(--text-xs); }
 .gantt-cell.planned, .gantt-cell.done { color: var(--muted); }  /* the engine's dates and what's done: to read, not to type in */
-.gantt-sheet .gantt-side-head > .gantt-cell { display: block; line-height: 40px; font-family: var(--font-sans); text-overflow: ellipsis; }
+.gantt-sheet .gantt-side-head > .gantt-cell { font-family: var(--font-sans); line-height: 1.2; white-space: normal; overflow-wrap: break-word; }
 .gantt-sheet .gantt-side-head > :is(.duration, .done) { text-align: end; }
+.gantt-sheet .gantt-row > .editing, .gantt-sheet .gantt-row.new > .name { contain: inline-size; }
 .gantt-sheet .gantt-row .gantt-cell:not([aria-readonly="true"]):hover { background: var(--sunken); cursor: text; }
 .gantt-sheet .gantt-cell:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--radius-sm); }
 .gantt-cell.editing { overflow: visible; padding-inline: 0.15rem; }
@@ -1661,7 +1719,7 @@ a.board-card-summary:hover { text-decoration: underline; }  /* the copy where a 
 .gantt-row.drop-into { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
 .gantt-rows.dragging, .gantt-rows.dragging * { cursor: grabbing; }
 /* A new task: where its summary is typed, at the end or under its parent */
-.gantt-row.new .gantt-cell.name { flex: 1 0 15rem; padding-inline-end: var(--space-1); }
+.gantt-row.new .gantt-cell.name { grid-column: 2 / -2; width: auto; padding-inline-end: var(--space-1); }
 .gantt-row.new input { flex: 1; min-width: 0; height: 26px; padding: 0 0.4rem; font-size: var(--text-sm); }
 .gantt-row.new .icon { flex: none; width: 0.9rem; height: 0.9rem; color: var(--muted); }
 /* The chart's own marks */
@@ -1707,18 +1765,18 @@ a.board-card-summary:hover { text-decoration: underline; }  /* the copy where a 
   .gantt-hit.link { stroke-width: 36px; }
   .gantt.editable .gantt-chart { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 }
-@container (max-width: 72rem) {  /* a person by their mark alone; screen readers still say the name */
-  .gantt-sheet .gantt-cell.person { flex-basis: 2.75rem; width: 2.75rem; }
+@container (max-width: 96rem) {  /* a person by their mark alone, so a page's whole width goes to the chart; screen readers still say the name */
+  .gantt-sheet .gantt-cell.person { width: 2.75rem; min-width: 0; }
   .gantt-sheet .gantt-cell.person .who-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .gantt-sheet .gantt-side-head > .gantt-cell.person { color: transparent; }  /* the marks say whose; the head's word stays for screen readers */
 }
 @container (max-width: 60rem) {  /* the planned span leaves the sheet, which the bars show and the task's words say, so the chart keeps room */
   .gantt-sheet .gantt-cell.dates { display: none; }
-  .gantt-sheet .gantt-cell.name { flex-basis: 12rem; }
+  .gantt-sheet .gantt-cell.name { width: 12rem; }
 }
 @container (max-width: 40rem) {  /* the sheet keeps its names; a4a edits a task in its sheet (EditSheet) */
   .gantt-sheet .gantt-cell:not(.name) { display: none; }
-  .gantt-sheet .gantt-cell.name { flex-basis: 10.5rem; }
+  .gantt-sheet .gantt-cell.name { width: 10.5rem; }
   .gantt-sheet .gantt-row[data-depth="1"] .gantt-cell.name { padding-inline-start: 1.1rem; }
   .gantt-sheet .gantt-row[data-depth="2"] .gantt-cell.name { padding-inline-start: 1.7rem; }
   .levelling-list.choose > li { grid-template-columns: 1.25rem minmax(0, 1fr) auto; grid-template-areas: "pick id by" ". what what" ". dates dates"; }
@@ -2405,13 +2463,15 @@ dl.facts-list code { color: var(--text); }
    pages for people outside, with what the team says to them told apart from what it says among itself */
 
 /* A count beside a sidebar link, such as what's unread in an inbox: --accent-text on --accent at the
-   line's end; on a phone, where the sidebar shows only icons, on the corner of the page's icon */
-.sidebar nav a .nav-count { margin-inline-start: auto; min-width: 1.4rem; padding: 0 0.4rem; border-radius: 999px; background: var(--accent);
+   line's end; on a phone, where the sidebar shows only icons, on the corner of the page's icon, as on a
+   phone's bar of pages. Its number may be a span of its own, hidden from screen readers beside words
+   for them: it shows all the same */
+:is(.sidebar nav, .tab-bar) a .nav-count { margin-inline-start: auto; min-width: 1.4rem; padding: 0 0.4rem; border-radius: 999px; background: var(--accent);
                             color: var(--accent-text); font-size: var(--text-xs); font-weight: 650; line-height: 1.4rem; text-align: center;
                             font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
-  .sidebar nav a span.nav-count { position: absolute; top: -0.2rem; inset-inline-end: -0.3rem; width: auto; height: auto; margin: 0; overflow: visible;
-                                  clip-path: none; min-width: 1.1rem; padding: 0 0.25rem; font-size: 0.62rem; line-height: 1.1rem; }
+  .sidebar nav a .nav-count { position: absolute; top: -0.2rem; inset-inline-end: -0.3rem; min-width: 1.1rem; padding: 0 0.25rem;
+                              font-size: 0.62rem; line-height: 1.1rem; }
 }
 
 /* An inbox: by issue, what happened latest first. Each issue is a framed group: its id, its summary and
@@ -3058,7 +3118,13 @@ button.whiteboard-row[aria-pressed="true"] { border-color: var(--accent); backgr
 .stack > :is(.modes, .badges, .chips, .badge, .chip, button, a.button) { justify-self: start; }  /* a stack doesn't stretch what's as wide as its words */
 .grow { flex: 1 1 auto; min-width: 0; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: var(--space-6); align-items: start; }
-@media (max-width: 1100px) { .split { grid-template-columns: minmax(0, 1fr); } }
+/* An aside a narrow screen shows first, such as an issue's fields, is first in the markup too, so the
+   keyboard and a screen reader meet it first there as well; where there's room it's still at the side */
+.split.aside-first > :first-child { grid-row: 1; grid-column: 2; }
+@media (max-width: 1100px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split.aside-first > :first-child { grid-row: auto; grid-column: auto; }
+}
 
 /* A page before the frame, such as signing in or setting up: one card in the middle of the page */
 body.lone { display: grid; place-items: center; min-height: 100vh; margin: 0; padding: var(--space-6); background: var(--page); }
@@ -3198,12 +3264,73 @@ button.editor-tool[aria-pressed="true"] { border-color: var(--accent-soft); back
   html { scroll-padding-block: 4rem 5rem; }
   /* A board on a phone: a column most of the screen wide, the next one showing at the edge, and a swipe
      settling on a column's start */
-  .board-cols, .board-cells { grid-auto-columns: min(82vw, 22rem); }
+  .board-cols > *, .board-cells > * { flex: none; width: min(82vw, 22rem); }
   .board-scroll { scroll-snap-type: x proximity; }
   .board-cols > * { scroll-snap-align: start; }
 }
 body.lone { padding: max(var(--space-6), env(safe-area-inset-top)) max(var(--space-6), env(safe-area-inset-right))
                      max(var(--space-6), env(safe-area-inset-bottom)) max(var(--space-6), env(safe-area-inset-left)); }
+
+/* A bar of pages at a phone's foot (Shell), which a product opts into with nav.tab-bar after its sidebar, as
+   its sibling: the four or five pages someone uses most, each its icon over its name, and More, which opens every
+   page, grouped and named as the sidebar lists them. The bar stays at the foot as the page scrolls,
+   clear of the home indicator, and steps aside while the keyboard is up. More is the sidebar's own list,
+   a popover (nav[popover]) that its button opens and closes with no script. The current page is marked
+   as the sidebar marks it; More is, while it's open and where the page is one of those under it. A
+   phone without the bar keeps the sidebar's row of icons */
+.tab-bar { display: none; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; height: var(--tab-bar, 4rem);
+           padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+           border-top: 1px solid var(--line); background: var(--surface); }  /* a grid on a phone; nowhere else */
+.tab-bar > :is(a, button) { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-width: 0;
+                            padding: 0.4rem 0.15rem 0; border: 0; border-radius: var(--radius-md); background: none; color: var(--muted);
+                            font-size: var(--text-xs); font-weight: 500; line-height: 1.2; text-align: center; text-decoration: none; }
+.tab-bar > * > .icon { box-sizing: content-box; padding: 0.2rem 1rem; border-radius: var(--radius-pill); }  /* the current page's on --accent-soft */
+.tab-bar > * > span:not(.nav-count) { display: -webkit-box; max-width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+                                      line-clamp: 2; hyphens: auto; overflow-wrap: break-word; }  /* a name in two lines at most */
+.tab-bar > :not([aria-current="page"]):hover { color: var(--text); }
+.tab-bar > :focus-visible { outline-offset: -2px; }
+.tab-bar > a > .nav-count { position: absolute; top: 0.2rem; inset-inline-start: calc(50% + 0.4rem); margin: 0; min-width: 1.1rem; padding: 0 0.25rem;
+                            font-size: 0.62rem; line-height: 1.1rem; }  /* on the icon's corner */
+.tab-bar > [aria-current="page"],
+.sidebar:has(nav:popover-open) ~ .tab-bar > [popovertarget],
+.sidebar:has(nav [aria-current="page"]) ~ .tab-bar:not(:has(> [aria-current="page"])) > [popovertarget] { color: var(--accent); font-weight: 600; }
+.tab-bar > [aria-current="page"] > .icon,
+.sidebar:has(nav:popover-open) ~ .tab-bar > [popovertarget] > .icon,
+.sidebar:has(nav [aria-current="page"]) ~ .tab-bar:not(:has(> [aria-current="page"])) > [popovertarget] > .icon { background: var(--accent-soft); }
+.sidebar:has(nav:popover-open) ~ .tab-bar > [aria-current="page"] { color: var(--muted); font-weight: 500; }
+.sidebar:has(nav:popover-open) ~ .tab-bar > [aria-current="page"] > .icon { background: none; }
+@media (max-width: 760px) {
+  :root:has(body.app .tab-bar) { --tab-bar: calc(4rem + env(safe-area-inset-bottom)); scroll-padding-block-end: calc(5rem + var(--tab-bar)); }
+  body.app .tab-bar { position: fixed; inset: auto 0 0; z-index: 10; display: grid; }
+  /* Clear of the bar: the page's foot, a sticky foot, toasts, and what the keyboard scrolls to */
+  body.app:has(.tab-bar) main { padding-bottom: calc(2.5rem + var(--tab-bar)); }
+  body.app:has(.tab-bar) footer { bottom: var(--tab-bar); padding-bottom: 0.7rem; }
+  body.app:has(.tab-bar) .toasts { bottom: calc(var(--tab-bar) + var(--space-3)); }
+  /* More: every page, from the screen's top down to the bar, its own scroll. More again, a page on the bar,
+     or Escape closes it; a product that changes pages without loading one closes it as it goes
+     (hidePopover()). The page beneath holds still */
+  .sidebar nav[popover]:not(:popover-open) { display: none; }
+  .sidebar nav[popover]:popover-open { position: fixed; inset: 0 0 var(--tab-bar, 0); flex-direction: column; gap: 0.1rem; margin: 0;
+                                       padding: max(0.9rem, env(safe-area-inset-top)) max(0.65rem, env(safe-area-inset-right)) 0.9rem max(0.65rem, env(safe-area-inset-left));
+                                       overflow-y: auto; background: var(--surface); }
+  .sidebar nav[popover] .group { display: block; }
+  .sidebar nav[popover] a { justify-content: flex-start; }
+  .sidebar nav[popover] a span:not(.nav-count, .nav-count *, .hidden) { position: static; width: auto; height: auto; margin: 0; overflow: visible;
+                                                                         clip-path: none; white-space: normal; }
+  .sidebar nav[popover] a .nav-count { position: static; min-width: 1.4rem; padding: 0 0.4rem; font-size: var(--text-xs); line-height: 1.4rem; }
+  body.app:has(.sidebar nav:popover-open) { overflow: hidden; }
+}
+@media (max-width: 760px) and (pointer: coarse) {  /* the keyboard is up: the bar steps aside for what's typed */
+  body.app:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"]),
+                   textarea, [contenteditable="true"], [contenteditable=""]):focus) .tab-bar { display: none; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .sidebar nav[popover]:popover-open { animation: rise 120ms ease-out; }
+}
+@media (min-width: 761px) {  /* opened on a phone that's then turned sideways: over the sidebar's column, until a click elsewhere closes it */
+  .sidebar nav[popover]:popover-open { position: fixed; inset-block: 0; inset-inline: 0 auto; width: 236px; margin: 0; padding: 0.9rem 0.65rem;
+                                       border-inline-end: 1px solid var(--line); background: var(--surface); }
+}
 
 /* Touch: on a touch screen everything to tap is 44px at the least, Apple's size and WCAG's (2.5.5), in
    CSS pixels, whatever the root's size.

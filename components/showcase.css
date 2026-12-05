@@ -67,6 +67,18 @@ dialog.dialog.ds-in-place { position: static; margin: 0; }
 dialog.sheet.ds-in-place { position: static; width: auto; max-width: 28rem; max-height: none; margin: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .toasts.ds-in-place-toasts { position: static; justify-items: start; }  /* toasts drawn in place, not at the window's foot */
 
+/* A phone's bar of pages, and the list More opens, drawn in place in a box a phone's width (Shell) */
+.ds-tab-phone { display: grid; width: 100%; max-width: 390px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md);
+                background: var(--surface); }
+.ds-tab-phone.more { grid-template-rows: minmax(0, 1fr) auto; height: 34rem; }
+.ds-tab-phone > .sidebar { position: static; height: auto; min-height: 0; }
+.tab-bar.ds-in-place { display: grid; }
+@media (max-width: 760px) {  /* on a phone too, More's list drawn open over the page, not the sidebar's row */
+  .ds-tab-phone.more > .sidebar { flex-direction: column; align-items: stretch; padding: 0; border: 0; overflow: hidden; }
+  .ds-tab-phone.more > .sidebar > nav[popover] { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-height: 0; margin: 0;
+                                                 padding: 0.9rem 0.65rem; overflow-y: auto; }
+}
+
 /* The cover */
 #root.ds-cover { position: relative; width: 960px; height: 288px; padding: 0; overflow: hidden; background: var(--page); }
 .ds-cover svg { position: absolute; inset: 0; width: 960px; height: 288px; }
@@ -86,6 +98,7 @@ dialog.sheet.ds-in-place { position: static; width: auto; max-width: 28rem; max-
 #root.ds-screen > .ds-app { height: 900px; min-height: 0; border: 0; border-radius: 0; }
 #root.ds-screen > .ds-app .page { overflow: auto; }
 #root.ds-screen > .ds-app main { max-width: 76rem; padding: var(--space-6) var(--space-8) var(--space-8); }
+#root.ds-screen > .ds-app main.wide { max-width: none; }
 
 /* The conversation kit: a phone's frame around a conversation, and pages of them */
 .ds-phone { width: 100%; max-width: 22.5rem; height: 41rem; overflow: hidden; border: 1px solid var(--line-strong);

@@ -6,7 +6,8 @@ How a page puts Ocean's pieces together: in a stack, in a cluster, or in a main 
 - **A cluster** sits on one line and wraps when the line runs out: a heading and the buttons for it, a row of filters, Cancel and the one thing to do. `.end` puts what it holds at the line's end, as a form's buttons are, and `.spread` puts the first at the start and the last at the end. `.baseline` lines up words of different sizes, and `.start` lines up the tops. A cluster also takes away its pieces' outer margins.
 - **A dialog beside its button** in a stack or a cluster, as Confirm's is, keeps its own margins, so it still centres itself on the page: it's in neither.
 - **`.grow`** takes what's left of a cluster's line, such as a search field beside its button.
-- **A main column with an aside** (`.split`) holds the page's work beside what's about it, such as an issue beside its fields. The aside is 21rem. Under 1100px it goes beneath the main column.
+- **A main column with an aside** (`.split`) holds the page's work beside what's about it, such as an issue beside its fields. The aside is 21rem. Under 1100px it goes beneath the main column. An aside a narrow screen needs first, such as an issue's fields, comes first in the markup, and the split says so (`.split.aside-first`): where there's room it's still at the side, and under 1100px it's above the main column, in the order the keyboard and a screen reader meet it.
+- **A wide page** (`main.wide`), whose work is wide, such as a board, a timeline, a table, a calendar or someone's workload, takes the window's whole width. Every other page's work stops at 76rem, so its lines stay readable.
 - **A form** is a stack of labelled fields (`.form`). Each field (`.form-field`) has its label's words above it, tied to it by `for` and `id`, never by wrapping the control: a label that wraps a select takes its options' words into its name. Fields that belong together sit side by side (`.form-fields`) where there's room, and stack where there isn't; a field beside a taller one, such as one with help under it, keeps its control's height, and a tick among them (`.choice`) sits at the foot of their row, level with their controls. A field that chooses what the page shows, such as a filter or a sprint, has its label beside it (`.form-field.inline`).
 - **A table wider than its place** (`.figures-scroll`) scrolls sideways in its own frame, which the keyboard reaches (`tabindex="0"`). Words hidden for screen readers stay inside it, so they never widen the page.
 - **Prose** (`.prose`) is what people wrote in Markdown, such as a description, a comment or an assistant's answer: its code on `--sunken`, and its tables with lines between their rows.
@@ -39,6 +40,15 @@ How a page puts Ocean's pieces together: in a stack, in a cluster, or in a main 
 </div>
 
 <div class="figures-scroll" tabindex="0" role="group" aria-label="Hours, by person and day"><table class="figures">…</table></div>
+
+<!-- An issue's page, its fields first -->
+<div class="split aside-first">
+  <div class="stack"><aside class="fields">…</aside></div>
+  <div class="stack">…the description, the comments…</div>
+</div>
+
+<!-- A page whose work is wide -->
+<main class="wide">…a board…</main>
 ```
 
-**In a4a:** every page, under the frame. The preview is a static rendition.
+**In a4a:** every page, under the frame; an issue's page with its fields first; its boards, timeline, table, workload and calendar wide. The preview is a static rendition.

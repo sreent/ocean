@@ -1,4 +1,4 @@
-<!-- @dsCard group="Layout" height=640 subtitle="A stack, a cluster, a main column with an aside, a form; pieces placed, never restyled" -->
+<!-- @dsCard group="Layout" height=893 subtitle="A stack, a cluster, a main column with an aside, its aside first where a narrow screen needs it, a form; pieces placed, never restyled" -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -30,6 +30,22 @@
     <h3>The aside</h3>
     <p class="note">What's about the page's work, such as an issue's fields. Under 1100px it goes beneath the main column.</p>
   </aside>
+</div></div>
+
+<div class="ds-group"><p class="label">Its aside first in the markup, as an issue's fields are (.split.aside-first): still at the side where there's room, and above the main column under 1100px</p>
+<div class="split aside-first">
+  <div class="stack">
+    <aside class="card stack tight" aria-label="An aside, first">
+      <h3>The aside, first</h3>
+      <p class="note">First in the markup, so the keyboard and a screen reader meet it first; under 1100px it's first on the page too.</p>
+    </aside>
+  </div>
+  <div class="stack">
+    <section class="card stack" aria-labelledby="l-first">
+      <h2 id="l-first">Description</h2>
+      <div class="prose"><p>Reproduced it on a network throttled to 3G, twice: the login page waits on the token for 30 seconds, then gives up.</p></div>
+    </section>
+  </div>
 </div></div>
 
 <div class="ds-group"><p class="label">A form: labels above their fields, fields side by side where there's room, what went wrong where it went wrong, and the one thing to do at the line's end</p>

@@ -119,4 +119,4 @@ a4a's workload view is this grid made editable (`.load-grid.editable`): each day
 
 A locked block: `<button type="button" class="load-block locked" tabindex="-1" aria-describedby="lk-keys"><svg class="icon" aria-hidden="true"><!-- lock --></svg><span class="issue-id">OPS-4</span><span class="hidden"> Review the on-call rota, read-only: it's in Operations, which you can only read,</span><span class="load-block-hours">6h</span></button>`. A day away: `<td class="load-day" tabindex="-1"><span class="load-cell off">away</span></td>`.
 
-**In a4a:** the workload view of a search (`?view=workload`), where levelling now lives. The preview's second and third parts: a block on its way from Anna to Kofi, with levelling beside, and a task chosen on each of its days while another is picked up from the keyboard.
+**In a4a:** the workload view of a search (`?view=workload`), where levelling now lives, on a wide page (`main.wide`, see Layout). The preview's second and third parts: a block on its way from Anna to Kofi, with levelling beside, and a task chosen on each of its days while another is picked up from the keyboard.

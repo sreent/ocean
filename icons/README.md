@@ -44,4 +44,5 @@ Lines on a 24-unit square, as every page draws them: stroke 1.8, round caps and 
 | `code` | Code, in the sandbox |
 | `list` | A canvas as its list |
 | `find` | Finding anything by name, in the palette |
+| `more` | More: every page, from a phone's bar of pages (Shell) |
 | `lock` | What nobody here may change: a task on a timeline or a calendar that's read-only to whoever's looking |
